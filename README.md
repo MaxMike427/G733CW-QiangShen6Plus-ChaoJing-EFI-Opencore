@@ -102,7 +102,7 @@ macOS 安装需要从 Apple 服务器下载系统组件，安装器无网络无�
 - **关闭 Secure Boot**（ASUS 可在 Boot → Secure Boot → OS Type 选择 Other OS / 关闭）。
 - **关闭 Fast Boot**。
 - **关闭 VMD Controller**（避免 macOS 看不到 NVMe；Windows 若已启用 VMD，切换前先按 1401 指南处理存储驱动/安全启动）。
-- 保持 UEFI、CSM Off。NVIDIA 驱动需要时同时打开 **Above 4G Decoding** 与 **Resizable BAR / Re-Size BAR Support**；这两项是 1401 对 NVIDIA 的硬件前置，不能只靠 EFI 打开。
+- 保持 UEFI、CSM Off。**本机实测 BIOS 没有 Above 4G Decoding / Resizable BAR 开关，不需要查找或强制修改；最终 NVIDIA 驱动仍可正常工作。** 其他机型若 BIOS 恰有这些选项，可按 1401 的建议处理，但不要将本机 BIOS 中不存在的开关写成必需步骤。
 
 ### 步骤 6｜从 U 盘进入 Recovery，抹掉目标分区并重建 APFS
 
