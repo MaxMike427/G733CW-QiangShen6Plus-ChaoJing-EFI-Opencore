@@ -44,6 +44,9 @@
 
 发布资产位于本仓库的 **[GitHub Releases](../../releases/tag/v1.0.0)**。仓库正文不存放大体积二进制；两份 ZIP 都是纯 `EFI/` 目录，解压后应直接得到 `EFI/BOOT/...` 与 `EFI/OC/...`，不要多套一层。
 
+> **推荐用法｜对照 EFI 修改，而不是直接整包替换**
+> 发布包是可启动的参考基线，不是建议你盲覆盖自己的 EFI。请先备份当前可用配置，再用 ProperTree 等工具逐项对照 `config.plist` 的 `ACPI`、`Booter`、`DeviceProperties`、`Kernel → Add/Patch`、`NVRAM → boot-args`、`PlatformInfo`、`UEFI → Drivers` 以及对应 kexts/ACPI 文件，只移植与你的硬件、GPU 模式、macOS 侧驱动相匹配的差异。直接整包替换可能覆盖你自己的 SMBIOS、Wi‑Fi/语言设置、Windows 共用 ESP 的启动项、已调好的实验参数或旧备份兼容配置；对内置 ESP 更应先保留 `EFI/Microsoft`、BCD 和原 `config.plist`。
+
 | 发布包 | 阶段与用途 | 关键内容 | 不能做什么 |
 |---|---|---|---|
 | [G733CW-R64-installer-EFI.zip](https://github.com/MaxMike427/G733CW-QiangShen6Plus-ChaoJing-EFI-Opencore/releases/download/v1.0.0/G733CW-R64-installer-EFI.zip) | **阶段一：安装 macOS 的 R64 基础 EFI** | 157 文件；6 个启用驱动：Lilu、VirtualSMC、WhateverXe、AMFIPass、itlwm、RTL812xLucy；多核；正常图形启动；`DevirtualiseMmio=True`；已含 60 MiB stolenmem 与 R50 IOPCIFamily 补丁 | 面向安装阶段的核显基本显示路径，**没有 NVIDIA 运行时参数**；不能把它当最终独显加速版长期使用 |
@@ -79,9 +82,9 @@ Windows 中打开 **Armoury Crate（奥创中心）→ 设备 → GPU 节能/显
 
 > **为什么必须先混合输出？** 未安装 NullMoth 驱动前，独显直连模式下内屏由 NVIDIA 持有，但 macOS 只有固件基本显示或无法呈现安装器 GUI；R64 的 WhateverXe 基本显示路径面向混合输出下核显持有内屏的场景。你后来实测切混合后 R61/R64 才能正常进入安装器。
 
-### 步骤 2｜用 1401 制作启动器，并套用 R64 安装 EFI
+### 步骤 2｜用 1401 制作启动器，并对照 R64 修改安装 EFI
 
-使用 [1401](https://github.com/nullmoth/1401) 制作 macOS 启动器/U 盘，然后以本仓库的 **R64 安装 EFI** 作为 `EFI/` 启动配置（或把 R64 ZIP 解压覆盖到启动盘的 EFI 分区，先保留原备份）。插入 U 盘，从 OpenCore 选择安装器。
+使用 [1401](https://github.com/nullmoth/1401) 制作 macOS 启动器/U 盘并备份原 EFI。**推荐把本仓库的 R64 安装 EFI 当作对照基线，用 ProperTree 等逐项核对自己的启动配置并只移植所需差异，不建议未经检查直接整包覆盖。** 仅在你明确准备了独立安装 U 盘、愿意从整套示例起步时，才把 R64 ZIP 解压到该 U 盘的 `EFI/` 分区；即使如此，也应替换四项 SMBIOS 示例并保留原启动器备份。插入 U 盘，从 OpenCore 选择安装器。
 
 ### 步骤 3｜网络准备：对照 R60 阶段设置
 
@@ -125,15 +128,15 @@ macOS 安装需要从 Apple 服务器下载系统组件，安装器无网络无�
 
 驱动安装完成后关机/重启回 Windows，在奥创中心将 GPU 模式切回 **独显直连（Discrete / Ultimate / dGPU Only）**，保存。
 
-### 步骤 9｜用最终版 EFI 重启 macOS
+### 步骤 9｜对照最终版 EFI 修改启动配置并重启 macOS
 
-将驱动安装后的最终分享 EFI（或你自己的对照版本）放到启动 U 盘/内置 ESP，重启从它进入 macOS。
+将最终分享 EFI 作为对照基线，核查并修改你的启动配置中与 NVIDIA 运行时、AMFI、hybrid、网络/输入/电源相关的差异，保留自己的 SMBIOS 与已知有效设置。**不建议在正在使用的内置 ESP 上直接整包替换**；如只为独立测试 U 盘快速复现，可整套使用，但仍须先备份并在之后换回自己的标识。修改后校验、保存并重启进入 macOS。
 
 > **注意：** 如果还没切换独显直连，即使 NVIDIA 驱动已经安装，macOS 也可能无法正常启动；这是混合/直连显示拓扑与驱动接管时机不匹配的正常现象，不必惊慌。先切回独显直连再试。
 
 ### 步骤 10｜在 macOS 中用 AI Agent 继续完善
 
-在 macOS 下可用 **OpenCode** 等非 Claude 的 AI coding agent，对照本仓库的 [最终分享 EFI 说明](docs/POST-INSTALL-REPORT.md)、[故障与重启对照](docs/TROUBLESHOOTING.md) 与你的硬件，逐项补齐触控板、Wi‑Fi、麦克风、休眠和背光。可先向 agent 提供本仓库 URL 与下方任务模板。
+在 macOS 下可用 **OpenCode** 等非 Claude 的 AI coding agent，对照本仓库的 [最终分享 EFI 说明](docs/POST-INSTALL-REPORT.md)、[故障与重启对照](docs/TROUBLESHOOTING.md) 与你的硬件，逐项补齐触控板、Wi‑Fi、麦克风、休眠和背光。**请让 agent 对照参考 EFI 与文档逐项修改你的配置（diff / 合并 / 验证），而不是直接整包替换。** 可先向 agent 提供本仓库 URL、许可证边界与当前 EFI 备份，并要求每次只改一类设置、记录 `ocvalidate` 与实际启动结果。
 
 **本机实测结论：** 该 G733CW 在完整安装并配置后可以较完整地体验 macOS，包括 NVIDIA 图形加速、机身键盘/触控板、网络、音频、电池、背光与睡眠唤醒。**不等于所有外设完美**：蓝牙手机配对、雷电外设热插拔、长时间电池待机深度节能仍未完全验证，见 [已知限制](docs/POST-INSTALL-REPORT.md#四待解决与未验证事项)。
 
