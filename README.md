@@ -42,10 +42,26 @@
 
 发布资产位于本仓库的 **[GitHub Releases](../../releases/tag/v1.0.0)**。仓库正文不存放大体积二进制；两份 ZIP 都是纯 `EFI/` 目录，解压后应直接得到 `EFI/BOOT/...` 与 `EFI/OC/...`，不要多套一层。
 
-| 发布包 | 阶段与用途 | 关键内容 | 不能做什么 |
-|---|---|---|---|
-| [G733CW-R64-installer-EFI.zip](https://github.com/MaxMike427/G733CW-QiangShen6Plus-ChaoJing-EFI-Opencore/releases/download/v1.0.0/G733CW-R64-installer-EFI.zip) | **阶段一：安装 macOS 的 R64 基础 EFI** | 157 文件；6 个启用驱动：Lilu、VirtualSMC、WhateverXe、AMFIPass、itlwm、RTL812xLucy；多核；正常图形启动；`DevirtualiseMmio=True`；已含 60 MiB stolenmem 与 R50 IOPCIFamily 补丁 | 面向安装阶段的核显基本显示路径，**没有 NVIDIA 运行时参数**；不能把它当最终独显加速版长期使用 |
-| [G733CW-post-driver-share-EFI.zip](https://github.com/MaxMike427/G733CW-QiangShen6Plus-ChaoJing-EFI-Opencore/releases/download/v1.0.0/G733CW-post-driver-share-EFI.zip) | **阶段二：驱动与优化完成后的最终分享 EFI（来自 U 盘 `doc/分享版`）** | 127 文件；20 个启用项；NVIDIA/hybrid 参数、RTL812xLucy、ForbiddenItlwm、BTLEAdvFixup、Intel 蓝牙、VoodooI2C/HID、USB 映射、电池、OpenUSB4、S0ixStandby、背光/电源参数、`DevirtualiseMmio=True` | **只是 EFI 层**。它不包含已安装到 macOS `/Library/Extensions` 的 NullMoth/NVIDIA、AuxKC 或定制音频扩展；不能靠复制 EFI 获得全部最终功能 |
+> **下载注意：GitHub 网页对单个上传文件限制约 25 MB，所以每个完整 ZIP 分为 `.zip.001` 与 `.zip.002` 两个附件。请把同一发布包的两卷都下载到同一目录，按顺序拼接后再解压；拼接后的完整 ZIP SHA‑256 应与 [CHECKSUMS.sha256](CHECKSUMS.sha256) 一致。**
+
+```bash
+# macOS / Linux：以 R64 为例（最终分享包换成对应的 .zip.001/.002 文件名）
+cat G733CW-R64-installer-EFI.zip.001 G733CW-R64-installer-EFI.zip.002 > G733CW-R64-installer-EFI.zip
+shasum -a 256 G733CW-R64-installer-EFI.zip
+unzip G733CW-R64-installer-EFI.zip
+```
+
+```powershell
+# Windows PowerShell：二进制拼接后校验并解压
+cmd /c copy /b G733CW-R64-installer-EFI.zip.001+G733CW-R64-installer-EFI.zip.002 G733CW-R64-installer-EFI.zip
+Get-FileHash .\G733CW-R64-installer-EFI.zip -Algorithm SHA256
+Expand-Archive .\G733CW-R64-installer-EFI.zip -DestinationPath .\R64
+```
+
+| 发布包（逻辑上为一个 ZIP） | 下载分卷 | 阶段与用途 | 关键内容 | 不能做什么 |
+|---|---|---|---|---|
+| **G733CW-R64-installer-EFI.zip** | [分卷 .001](https://github.com/MaxMike427/G733CW-QiangShen6Plus-ChaoJing-EFI-Opencore/releases/download/v1.0.0/G733CW-R64-installer-EFI.zip.001) · [分卷 .002](https://github.com/MaxMike427/G733CW-QiangShen6Plus-ChaoJing-EFI-Opencore/releases/download/v1.0.0/G733CW-R64-installer-EFI.zip.002) | **阶段一：安装 macOS 的 R64 基础 EFI** | 157 文件；6 个启用驱动：Lilu、VirtualSMC、WhateverXe、AMFIPass、itlwm、RTL812xLucy；多核；正常图形启动；`DevirtualiseMmio=True`；已含 60 MiB stolenmem 与 R50 IOPCIFamily 补丁 | 面向安装阶段的核显基本显示路径，**没有 NVIDIA 运行时参数**；不能把它当最终独显加速版长期使用 |
+| **G733CW-post-driver-share-EFI.zip** | [分卷 .001](https://github.com/MaxMike427/G733CW-QiangShen6Plus-ChaoJing-EFI-Opencore/releases/download/v1.0.0/G733CW-post-driver-share-EFI.zip.001) · [分卷 .002](https://github.com/MaxMike427/G733CW-QiangShen6Plus-ChaoJing-EFI-Opencore/releases/download/v1.0.0/G733CW-post-driver-share-EFI.zip.002) | **阶段二：驱动与优化完成后的最终分享 EFI（来自 U 盘 `doc/分享版`）** | 127 文件；20 个启用项；NVIDIA/hybrid 参数、RTL812xLucy、ForbiddenItlwm、BTLEAdvFixup、Intel 蓝牙、VoodooI2C/HID、USB 映射、电池、OpenUSB4、S0ixStandby、背光/电源参数、`DevirtualiseMmio=True` | **只是 EFI 层**。它不包含已安装到 macOS `/Library/Extensions` 的 NullMoth/NVIDIA、AuxKC 或定制音频扩展；不能靠复制 EFI 获得全部最终功能 |
 
 ### 2.1 R64 安装 EFI 的特点
 
