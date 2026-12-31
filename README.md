@@ -2,6 +2,8 @@
 
 **ASUS ROG Strix G733CW（ROG 枪神6 Plus 超竞版）黑苹果实测分享：从混合输出安装，到 1401 / NullMoth NVIDIA 驱动、原生 Wi‑Fi、触控板、音频、背光与睡眠。**
 
+> **模型补写标注：** 本仓库项目使用 **deepseek-4.1-flash 1214**、**gpt-6.3-astra** 补写。
+
 > **检索关键词（供非 Claude AI Agent / 搜索引擎）**
 > ASUS ROG Strix G733CW / ROG 枪神6 Plus 超竞版 / G733CW.318 / Intel Core i9-12950HX / NVIDIA GeForce RTX 3070 Ti Laptop 10DE:24A0 / Intel UHD Graphics 8086:4688 / macOS 26 Tahoe 26.7.5 / OpenCore / 1401 / NullMoth / WhateverXe / 混合输出 Hybrid / 独显直连 / Hackintosh / 黑苹果 / 双系统 EFI。
 
