@@ -13,7 +13,7 @@
 | 到 `VM Swap Subsystem is ON` 后无进展 | 无 `launchd` 或只停在早期服务 | 需要更长录像和唯一日志；可能缺显示/USB/图形路径 | 回到对应已验证阶段，逐项恢复驱动；不要同时改 CPU/MMIO |
 | 到 `launchd` 但无图形 | `Failed to bootstrap ... LaunchDaemons`，基本帧缓冲、无 Metal | 用户态已启动但显示驱动未接管 | 确认当前是安装阶段还是驱动后；核对 GPU 模式、WhateverXe 参数、NullMoth 参数与驱动安装 |
 | 有 GUI，显存 14 MB、卡顿 | “关于本机”只有“显示器 14 MB” | 通常不是只需改大显存数字；是 NVIDIA 未真正加载/未拿到运行时参数 | 安装 1401 驱动并采用带 `nvfb=1 nvaccel=1 ... nmhybrid=1` 的最终/过渡配置；核对 AMFI 参数与 SIP |
-| 装完 NVIDIA 后重启黑屏/停在文字 | 未切独显直连、缺 NVIDIA boot-args、BAR 窗口不足 | 常见且可恢复 | 切回独显直连；确保 BIOS Above4G/ReBAR、EFI 参数正确；从 Windows 回退到已知可启动配置 |
+| 装完 NVIDIA 后重启黑屏/停在文字 | 未切独显直连、缺 NVIDIA boot-args、驱动或 macOS 侧组件未就绪 | 常见且可恢复 | 切回独显直连并用最终分享 EFI；检查驱动与辅助 kext 是否加载、EFI 参数是否正确；从 Windows 回退到已知可启动配置。本机 BIOS 没有 Above4G/ReBAR 开关，实测无需修改这两项。 |
 
 > **日志时钟会回跳。** 同一天曾出现 RTC 回跳导致最新文件名并非最新启动；请按 OpenCore 日志里的 `Loaded configuration of NNNNN bytes`、`MBA:OUT` boot-args、`Boot timestamp` 与交接时间区分，不要只看 mtime。
 
